@@ -1,0 +1,23 @@
+{
+  "name": "Wavvy",
+  "short_name": "Wavvy",
+  "description": "Wavvy is an AI-powered first-stage recruitment screening platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#8FAE6F",
+  "theme_color": "#8FAE6F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
