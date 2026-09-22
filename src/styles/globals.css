@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source "../**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    /* Wavvy tokens — sage / cream (Figma SSOT) */
+    --wavvy-sage: #8fae6f;
+    --wavvy-ink: #1a1a1a;
+    --wavvy-brand-deep: #4b6a4a;
+    --wavvy-brand-tint: #dce8d0;
+    --wavvy-page: #f5f5f0;
+    --wavvy-hairline: #e5e5df;
+    --wavvy-muted: #71717a;
+    --wavvy-muted-soft: #a1a19a;
+    --wavvy-nav-inactive: #d9d9d9; /* Figma sidebar inactive nav text (18:1579) */
+    --wavvy-inverse: #1e1f1a;
+
+    --pacepard-background: #f5f5f0;
+    --pacepard-foreground: #1a1a1a;
+    --pacepard-card: #ffffff;
+    --pacepard-card-foreground: #1a1a1a;
+    --pacepard-popover: #ffffff;
+    --pacepard-popover-foreground: #1a1a1a;
+    --pacepard-primary: #8fae6f;
+    --pacepard-primary-foreground: #1a1a1a;
+    --pacepard-primary-active: #7a9a5c;
+    --pacepard-secondary: #f5f5f0;
+    --pacepard-secondary-foreground: #1a1a1a;
+    --pacepard-muted: #f5f5f0;
+    --pacepard-muted-foreground: #71717a;
+    --pacepard-placeholder: #d9d9d9;
+    --pacepard-accent: #dce8d0;
+    --pacepard-accent-foreground: #4b6a4a;
+    --pacepard-destructive: #ef4444;
+    --pacepard-destructive-foreground: #ffffff;
+    --pacepard-success: #4b6a4a;
+    --pacepard-border: #e5e5df;
+    --pacepard-input: #e5e5df;
+    --pacepard-ring: #8fae6f;
+    --pacepard-radius: 0.75rem;
+    --pacepard-shadow-soft:
+        rgba(0, 0, 0, 0.01) 0 0.175px 1.041px, rgba(0, 0, 0, 0.02) 0 0.8px 2.925px,
+        rgba(0, 0, 0, 0.027) 0 2.025px 7.847px, rgba(0, 0, 0, 0.04) 0 4px 18px;
+
+    --pacepard-sidebar: #ffffff;
+    --pacepard-sidebar-foreground: #1a1a1a;
+    --pacepard-sidebar-primary: #8fae6f;
+    --pacepard-sidebar-primary-foreground: #1a1a1a;
+    --pacepard-sidebar-accent: #dce8d0;
+    --pacepard-sidebar-accent-foreground: #1a1a1a;
+    --pacepard-sidebar-border: #e5e5df;
+    --pacepard-sidebar-ring: #8fae6f;
+
+    /* Short aliases for Tailwind theme mapping */
+    --background: var(--pacepard-background);
+    --foreground: var(--pacepard-foreground);
+    --card: var(--pacepard-card);
+    --card-foreground: var(--pacepard-card-foreground);
+    --popover: var(--pacepard-popover);
+    --popover-foreground: var(--pacepard-popover-foreground);
+    --primary: var(--pacepard-primary);
+    --primary-foreground: var(--pacepard-primary-foreground);
+    --primary-active: var(--pacepard-primary-active);
+    --secondary: var(--pacepard-secondary);
+    --secondary-foreground: var(--pacepard-secondary-foreground);
+    --muted: var(--pacepard-muted);
+    --muted-foreground: var(--pacepard-muted-foreground);
+    --accent: var(--pacepard-accent);
+    --accent-foreground: var(--pacepard-accent-foreground);
+    --destructive: var(--pacepard-destructive);
+    --destructive-foreground: var(--pacepard-destructive-foreground);
+    --success: var(--pacepard-success);
+    --border: var(--pacepard-border);
+    --input: var(--pacepard-input);
+    --ring: var(--pacepard-ring);
+    --radius: var(--pacepard-radius);
+    --sidebar: var(--pacepard-sidebar);
+    --sidebar-foreground: var(--pacepard-sidebar-foreground);
+    --sidebar-primary: var(--pacepard-sidebar-primary);
+    --sidebar-primary-foreground: var(--pacepard-sidebar-primary-foreground);
+    --sidebar-accent: var(--pacepard-sidebar-accent);
+    --sidebar-accent-foreground: var(--pacepard-sidebar-accent-foreground);
+    --sidebar-border: var(--pacepard-sidebar-border);
+    --sidebar-ring: var(--pacepard-sidebar-ring);
+}
+
+.dark {
+    --pacepard-background: oklch(0.18 0.02 240);
+    --pacepard-foreground: oklch(0.96 0.01 220);
+    --pacepard-card: oklch(0.21 0.02 240);
+    --pacepard-card-foreground: oklch(0.96 0.01 220);
+    --pacepard-popover: oklch(0.21 0.02 240);
+    --pacepard-popover-foreground: oklch(0.96 0.01 220);
+    --pacepard-primary: oklch(0.72 0.09 195);
+    --pacepard-primary-foreground: oklch(0.18 0.03 220);
+    --pacepard-primary-active: oklch(0.62 0.09 195);
+    --pacepard-secondary: oklch(0.28 0.02 240);
+    --pacepard-secondary-foreground: oklch(0.96 0.01 220);
+    --pacepard-muted: oklch(0.28 0.02 240);
+    --pacepard-muted-foreground: oklch(0.7 0.02 220);
+    --pacepard-placeholder: oklch(0.62 0.02 220);
+    --pacepard-accent: oklch(0.3 0.03 200);
+    --pacepard-shadow-soft:
+        rgba(0, 0, 0, 0.2) 0 0.175px 1.041px, rgba(0, 0, 0, 0.24) 0 0.8px 2.925px,
+        rgba(0, 0, 0, 0.28) 0 2.025px 7.847px, rgba(0, 0, 0, 0.32) 0 4px 18px;
+    --pacepard-accent-foreground: oklch(0.96 0.01 200);
+    --pacepard-destructive: oklch(0.6 0.18 25);
+    --pacepard-destructive-foreground: oklch(0.98 0.01 25);
+    --pacepard-success: oklch(0.65 0.12 165);
+    --pacepard-border: oklch(0.32 0.02 240);
+    --pacepard-input: oklch(0.32 0.02 240);
+    --pacepard-ring: oklch(0.65 0.08 195);
+
+    --pacepard-sidebar: oklch(0.2 0.02 240);
+    --pacepard-sidebar-foreground: oklch(0.96 0.01 220);
+    --pacepard-sidebar-primary: oklch(0.72 0.09 195);
+    --pacepard-sidebar-primary-foreground: oklch(0.18 0.03 220);
+    --pacepard-sidebar-accent: oklch(0.28 0.03 200);
+    --pacepard-sidebar-accent-foreground: oklch(0.96 0.01 200);
+    --pacepard-sidebar-border: oklch(0.32 0.02 240);
+    --pacepard-sidebar-ring: oklch(0.65 0.08 195);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --color-brand-deep: var(--wavvy-brand-deep);
+    --color-brand-tint: var(--wavvy-brand-tint);
+    --color-page: var(--wavvy-page);
+    --color-hairline: var(--wavvy-hairline);
+    --color-ink: var(--wavvy-ink);
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-primary-active: var(--primary-active);
+    --color-placeholder: var(--pacepard-placeholder);
+    --shadow-soft: var(--pacepard-shadow-soft);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-success: var(--success);
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --animate-accordion-down: accordion-down 0.2s ease-out;
+    --animate-accordion-up: accordion-up 0.2s ease-out;
+    --animate-command-palette-in: command-palette-in 0.2s ease-out;
+    --animate-spin: spin 1s linear infinite;
+    --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+
+    @keyframes caret-blink {
+        0%,
+        70%,
+        100% {
+            opacity: 1;
+        }
+        20%,
+        50% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: 100% 0;
+        }
+        100% {
+            background-position: -100% 0;
+        }
+    }
+
+    @keyframes command-palette-in {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -8px) scale(0.98);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+    }
+
+    @keyframes accordion-down {
+        from {
+            height: 0;
+        }
+        to {
+            height: var(--radix-accordion-content-height);
+        }
+    }
+
+    @keyframes accordion-up {
+        from {
+            height: var(--radix-accordion-content-height);
+        }
+        to {
+            height: 0;
+        }
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+}
+
+@utility animate-caret-blink {
+    animation: var(--animate-caret-blink);
+}
+
+@utility shimmer {
+    background-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in oklab, var(--foreground) 12%, transparent) 50%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility scroll-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-family: var(--font-sans);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        @apply text-muted-foreground;
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        @apply cursor-pointer;
+    }
+
+    /* Do not force radius:0 — Figma pills/inputs use 8–99px radii */
+}
