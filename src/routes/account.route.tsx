@@ -8,9 +8,21 @@ import ForgotPassword from '@/app/auth/ForgotPassword';
 import ResetPassword from '@/app/auth/ResetPassword';
 import PasswordResetSent from '@/app/auth/PasswordResetSent';
 import Verification from '@/app/auth/Verification';
+import ChoosePlan from '@/app/billing/ChoosePlan';
+import PaymentCheckout from '@/app/billing/PaymentCheckout';
 
-/** Auth-only routes. Authenticated shell lives in recruitment.route.tsx. */
+/** Auth and Billing routes. Authenticated shell lives in recruitment.route.tsx. */
 const accountRoutes: Array<IRoute> = [
+    {
+        name: 'plans',
+        path: RouteURL.plans,
+        element: <ChoosePlan />,
+    },
+    {
+        name: 'payment',
+        path: RouteURL.payment,
+        element: <PaymentCheckout />,
+    },
     {
         name: 'register',
         path: RouteURL.register,
