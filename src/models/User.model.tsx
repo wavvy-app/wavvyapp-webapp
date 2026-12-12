@@ -73,6 +73,4 @@ interface ILocation {
     postalCode: string;
 }
 
-interface IDevice {}
-
 export type { User as default };

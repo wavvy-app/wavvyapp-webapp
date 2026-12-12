@@ -1,4 +1,4 @@
-import { IVideoHelper } from "./interfaces.util";
+import type { IVideoHelper } from "./interfaces.util";
 
 
 let duration: string = '0:00';

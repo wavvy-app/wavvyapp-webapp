@@ -1,7 +1,17 @@
-import Question, { IQuestionTime } from "../models/Question.model";
-import helper from "./helper.util";
-import { IQuestionHelper } from "./interfaces.util";
-import { RubricType, SemanticType } from "./types.util";
+import helper from "./helpers.util";
+import type { IQuestionHelper } from "./interfaces.util";
+import type { RubricType, SemanticType } from "./types.util";
+
+interface IQuestionTime {
+    duration?: number;
+    handle?: string;
+}
+
+interface Question {
+    levels?: Array<any>;
+    difficulties?: Array<any>;
+    types?: Array<any>;
+}
 
 const shortenRubric = (question: Question, type: RubricType): string => {
 

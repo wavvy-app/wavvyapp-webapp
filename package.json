@@ -6,7 +6,7 @@
     "description": "Wavvy is an AI-powered first-stage recruitment screening platform",
     "packageManager": "pnpm@9.15.4",
     "engines": {
-        "node": "20.x"
+        "node": "26.x"
     },
     "scripts": {
         "dev": "vite --port 5401 --strictPort",

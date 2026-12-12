@@ -1,6 +1,14 @@
 import type { JSX, ReactNode } from 'react';
 
-import type { FilterType, FormatDateType, QueryOrderType, RefineType, ResourceType } from './types.util';
+import type {
+    FilterType,
+    FormatDateType,
+    QueryOrderType,
+    RefineType,
+    ResourceType,
+    RubricType,
+    SemanticType,
+} from './types.util';
 
 export interface IResult {
     error: boolean;
@@ -227,6 +235,7 @@ export interface IHelper {
     setHeight(id: string, val: number): void;
     isNAN(val: any): boolean;
     reposition(data: Array<any>, from: number, to: number): Array<any>;
+    prioritize(data: Array<any>, prio: Array<any>, key?: string): Array<any>;
     splitByComma(data: string): Array<string>;
     dateToday(date: string | Date): IDateToday;
     roundFloat(val: number): number;
@@ -467,81 +476,17 @@ export interface ICollection {
     payload?: any;
 }
 
-export interface ICoreResource {
-    industries: Array<Industry>;
-    careers: Array<Career>;
-    fields: Array<Field>;
-    skills: Array<Skill>;
-    topics: Array<Topic>;
-}
+export type {
+    ICoreResource,
+    IUserContext,
+    IAppContext,
+} from '@/context/helpers/interface';
 
-export interface IUserContext {
-    users: ICollection;
-    user: User;
-    talents: ICollection;
-    talent: Talent;
-    userType: string;
-    items: Array<any>;
-    loading: boolean;
-    loader: boolean;
-    sidebar: ISidebarProps;
-    topbar: ITopbar;
-    toast: IToastState;
-    setToast(data: IToastState): void;
-    clearToast(): void;
-    setSidebar(data: ISidebarProps): void;
-    setTopbar(data: ITopbar): void;
-    currentSidebar(collapse: boolean): ISidebarProps | null;
-    setUserType(type: string): void;
-    setCollection(type: string, data: ICollection): void;
-    setResource(type: string, data: any): void;
-    setLoading(data: ISetLoading): void;
-    unsetLoading(data: IUnsetLoading): void;
-}
-
-export interface IAppContext {
-    poller: IPoller;
-    industries: ICollection;
-    industry: Industry;
-    careers: ICollection;
-    career: Career;
-    libraries: ICollection;
-    library: Library;
-    modules: ICollection;
-    moudle: Module;
-    lessons: ICollection;
-    lesson: Lesson;
-    groups: ICollection;
-    group: Group;
-    fields: ICollection;
-    field: Field;
-    skills: ICollection;
-    skill: Skill;
-    questions: ICollection;
-    question: Question;
-    tasks: ICollection;
-    task: Task;
-    comments: ICollection;
-    comment: Comment;
-    credits: ICollection;
-    credit: Credit;
-    questionCount: Array<IQuestionCount>;
-    aiQuestions: Array<IAIQuestion>;
-    topics: ICollection;
-    topic: Topic;
-    search: ICollection;
-    metrics: IAppMetrics;
-    items: Array<any>;
-    item: any;
-    core: ICoreResource;
-    message: string;
-    loading: boolean;
-    loader: boolean;
-    clearResource(data: IClearResource): void;
-    setCollection(type: string, data: ICollection): void;
-    setResource(type: string, data: any): void;
-    setLoading(data: ISetLoading): void;
-    unsetLoading(data: IUnsetLoading): void;
+export interface IQuestionHelper {
+    shortenRubric(question: any, type: RubricType): string;
+    rubricBadge(type: RubricType): SemanticType;
+    formatTime(time: { duration?: number; handle?: string }): string;
+    splitGenTime(value: string): { value: string; handle: string };
 }
 
 export interface ILocation {

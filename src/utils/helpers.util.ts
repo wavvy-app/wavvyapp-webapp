@@ -109,11 +109,6 @@ const hideMenu = () => {
                 var singleLabel = $($(control).children()[0]).children(
                     '.single__label',
                 )[0];
-                var singlePlace = $(
-                    $($(control).children()[0]).children(
-                        '.single__placeholder',
-                    )[0],
-                ).children('span');
                 var singleImage = $(
                     $($(control).children()[0]).children('.single__image')[0],
                 ).children('img')[0];
@@ -145,7 +140,7 @@ const hideMenu = () => {
 const navOnScroll = (data: { id: string; cn: string; limit?: number }) => {
     const { id, cn, limit } = data;
 
-    window.addEventListener('scroll', (e) => {
+    window.addEventListener('scroll', () => {
         // console.log(window.scrollY);
         const elem = $(id);
         let sl: number = limit && limit > 0 ? limit : 96;
@@ -708,12 +703,6 @@ const truncateText = (text: string, max: number): string => {
     return text?.length > max ? text.slice(0, max) + '...' : text;
 };
 
-const getChargebacks = (): Array<any> => {
-    let result: Array<any> = [];
-
-    return result;
-};
-
 const objectToArray = (data: Object | any): Array<any> => {
     let result: Array<any> = [];
 
@@ -923,6 +912,19 @@ const extractor = (data: any) => {
     return result;
 };
 
+const pickFrom = <T extends Record<string, any>, K extends keyof T>(
+    obj: T,
+    keys: K[],
+): Pick<T, K> => {
+    const result = {} as Pick<T, K>;
+    for (const key of keys) {
+        if (key in obj) {
+            result[key] = obj[key];
+        }
+    }
+    return result;
+};
+
 const helper: IHelper = {
     init: init,
     scrollTo: scrollTo,
@@ -974,6 +976,7 @@ const helper: IHelper = {
     getAvatar: getAvatar,
     enumToArray: enumToArray,
     extractor: extractor,
+    pickFrom: pickFrom,
 };
 
 export default helper;

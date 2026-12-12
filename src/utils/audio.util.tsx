@@ -1,4 +1,4 @@
-import { IAudioHelper } from "./interfaces.util";
+import type { IAudioHelper } from "./interfaces.util";
 
 
 let progressBar: any, audioPlayer: any, progressCont: any;
@@ -67,13 +67,13 @@ const getSeekBar = (id: string) => {
 
 }
 
-const getAudio = (id: string, index: number) => {
+const getAudio = (id: string, idx: number) => {
 
     const ap = document.getElementById(id);
 
     if(ap){
         audioPlayer = ap;
-        index = index;
+        index = idx;
     }
 
 }
@@ -114,7 +114,7 @@ const setProgress = (e: any) => {
     audioPlayer.currentTime = (clickX / width) * duration;
 }
 
-const initProgress = (audioId: string) => {
+const initProgress = (_audioId: string) => {
 
     if(audioPlayer){
         audioPlayer.addEventListener('timeupdate', updateProgress);
