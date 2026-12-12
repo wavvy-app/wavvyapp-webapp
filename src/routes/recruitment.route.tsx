@@ -21,6 +21,7 @@ import CandidateComparePage from '@/app/recruitments/hub/CandidateCompare';
 import AccountSettings from '@/app/accounts/AccountSettings';
 import Security from '@/app/accounts/Security';
 import Billing from '@/app/accounts/Billing';
+import AddNewClient from '@/app/clients/AddNewClient';
 import ErrorPage from '@/app/Error';
 
 const recruitmentRoutes: Array<IRoute> = [
@@ -118,6 +119,11 @@ const recruitmentRoutes: Array<IRoute> = [
                 name: 'recruitment-settings',
                 path: 'recruitments/:id/settings',
                 element: <HubSettings />,
+            },
+            {
+                name: 'client-new',
+                path: 'clients/new',
+                element: <AddNewClient />,
             },
             {
                 name: 'settings',
