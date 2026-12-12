@@ -18,17 +18,10 @@ describe('P069–P100 route + API contracts', () => {
         expect(RouteURL.interviewError('tok')).toBe('/i/tok/error');
     });
 
-    it('does not invent EVALUATE registration/practice product routes', () => {
-        const values = Object.values(RouteURL).filter((v) => typeof v === 'string') as string[];
-        const fns = [
-            RouteURL.interviewInvite('t'),
-            RouteURL.interviewWelcome('t'),
-            RouteURL.interviewSetup('t'),
-            RouteURL.interviewRecording('t'),
-        ];
-        expect(values.some((v) => v.includes('registration'))).toBe(false);
-        expect(fns.some((v) => v.includes('practice'))).toBe(false);
-        expect(fns.some((v) => v.includes('registration'))).toBe(false);
+    it('registers full candidate chain: welcome → registration → setup → practice', () => {
+        expect(RouteURL.interviewRegistration('t')).toBe('/i/t/registration');
+        expect(RouteURL.interviewPractice('t')).toBe('/i/t/practice');
+        expect(RouteURL.clientNew).toBe('/clients/new');
     });
 
     it('ApiPath candidate + invitation endpoints stay under /api/v1 relative paths', () => {
