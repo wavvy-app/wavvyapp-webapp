@@ -1,10 +1,110 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Play, Sparkles, Users, Video } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ArrowRight, Briefcase, LayoutDashboard, Play, Settings, Sparkles, Users, Video } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { RouteURL } from '@/routes/paths';
 import { cn } from '@/lib/cn';
 
 /** Figma sidebar chrome behind onboarding modals (measure 18:1579; no nested DashboardLayout). */
+export function OnboardingChrome() {
+    return (
+        <div className="pointer-events-none select-none fixed inset-0 z-0">
+            <ShellBackdrop />
+        </div>
+    );
+}
+
+/**
+ * Shared modal shell for the stepped onboarding screens
+ * (company-profile 18:5246, connect-ats 18:5354, invite-team 18:5487).
+ * Metrics measured live from Figma channel pxepf0wl 2026-09-22:
+ * modal padding 40, progress label 11/700 deep, track 6px page-fill r99,
+ * step row 11px (600 muted / 700 deep), divider #f0f0ea, title 24/800,
+ * subtitle 14/400, footer Continue 43px sage pill w/ #000 label + Skip 13/700.
+ */
+export function OnboardingStepShell({
+    maxWidth,
+    step,
+    percent,
+    barWidth,
+    title,
+    subtitle,
+    children,
+    onContinue,
+    onSkip,
+    continueSubmit = false,
+}: {
+    maxWidth: 560 | 600;
+    step: number;
+    percent: 20 | 40 | 60;
+    /** Measured progress-bar fill width in px (Figma is not exactly percent). */
+    barWidth: number;
+    title: string;
+    subtitle: string;
+    children: ReactNode;
+    onContinue?: () => void;
+    onSkip: () => void;
+    continueSubmit?: boolean;
+}) {
+    return (
+        <div
+            className={cn(
+                'relative z-10 w-full bg-white rounded-2xl border border-[#e5e5df] shadow-xl p-10',
+                maxWidth === 600 ? 'max-w-[600px]' : 'max-w-[560px]',
+            )}
+        >
+            <div className="mb-6">
+                <p className="text-[11px] font-bold uppercase text-[#4b6a4a] mb-2">Setup Progress</p>
+                <div className="h-1.5 w-full bg-[#f5f5f0] rounded-full overflow-hidden mb-2">
+                    <div
+                        className="h-full bg-[#8fae6f] rounded-full"
+                        style={{ width: `${barWidth}px` }}
+                    />
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-[#71717a] mb-4">
+                    <span className="font-semibold">Step {step} of 5</span>
+                    <span className="text-[#4b6a4a] font-bold">{percent}% Complete</span>
+                </div>
+                <div className="h-px w-full bg-[#f0f0ea]" />
+            </div>
+
+            <div className="mb-6 mt-4">
+                <h2 className="text-2xl font-extrabold text-[#1a1a1a]">{title}</h2>
+                <p className="text-sm text-[#71717a] mt-2">{subtitle}</p>
+            </div>
+
+            {children}
+
+            <div className="mt-6">
+                <button
+                    type={continueSubmit ? 'submit' : 'button'}
+                    onClick={continueSubmit ? undefined : onContinue}
+                    className="w-full h-[43px] rounded-full bg-[#8fae6f] hover:bg-[#7e9d5e] text-black font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm"
+                >
+                    <span>Continue →</span>
+                </button>
+                <button
+                    type="button"
+                    onClick={onSkip}
+                    className="w-full mt-3 text-[13px] font-bold text-[#71717a] hover:text-[#1a1a1a] transition-colors text-center"
+                >
+                    Skip for now
+                </button>
+            </div>
+        </div>
+    );
+}
+
+/** Dark scrim over the dashboard backdrop (Figma `backdrop-darkener`: #1e1f1a @ 33%). */
+export function OnboardingScrim() {
+    return (
+        <div
+            className="pointer-events-none fixed inset-0 z-[1] bg-[#1e1f1a]/33"
+            aria-hidden
+        />
+    );
+}
+
 function ShellBackdrop() {
     return (
         <div className="flex min-h-screen bg-[var(--wavvy-page)] font-[Manrope]" aria-hidden>
@@ -13,31 +113,31 @@ function ShellBackdrop() {
                     <span className="size-6 rounded-[6px] bg-primary" />
                     <span className="text-xl font-extrabold text-[var(--wavvy-ink)]">Wavvy</span>
                 </div>
-                <div className="mt-4 flex h-[34px] items-center gap-2 rounded-[10px] border border-[var(--wavvy-hairline)] bg-[var(--wavvy-page)] px-3">
+                <div className="mt-6 flex h-[34px] items-center gap-2 rounded-[10px] border border-[var(--wavvy-hairline)] bg-[var(--wavvy-page)] px-3">
                     <span className="size-[18px] rounded bg-[var(--wavvy-brand-deep)]" />
-                    <span className="text-[13px] font-bold text-[var(--wavvy-ink)]">Workspace</span>
+                    <span className="text-[13px] font-bold text-[var(--wavvy-ink)]">Google</span>
                 </div>
-                <div className="mt-4 flex h-[38px] items-center justify-center rounded-[99px] bg-primary text-[13px] font-bold text-[var(--wavvy-ink)]">
-                    Create Recruitment
-                </div>
-                <nav className="mt-4 flex flex-col gap-1">
-                    <div className="flex h-[39px] items-center rounded-[99px] bg-[var(--wavvy-brand-tint)] px-4 text-sm font-bold text-[var(--wavvy-ink)]">
-                        Dashboard
+                <nav className="mt-6 flex flex-col gap-1">
+                    <div className="flex h-[39px] items-center gap-2 rounded-[99px] bg-[var(--wavvy-brand-tint)] px-5 text-sm font-bold text-[var(--wavvy-ink)]">
+                        <LayoutDashboard className="size-4" />
+                        <span>Dashboard</span>
                     </div>
-                    <div className="flex h-[39px] items-center px-4 text-sm font-medium text-[var(--wavvy-nav-inactive)]">
-                        Recruitments
+                    <div className="flex h-[39px] items-center gap-2 rounded-[99px] px-5 text-sm font-medium text-[var(--wavvy-nav-inactive)]">
+                        <Briefcase className="size-4" />
+                        <span>Recruitments</span>
                     </div>
-                    <div className="flex h-[39px] items-center px-4 text-sm font-medium text-[var(--wavvy-nav-inactive)]">
-                        Settings
+                    <div className="flex h-[39px] items-center gap-2 rounded-[99px] px-5 text-sm font-medium text-[var(--wavvy-nav-inactive)]">
+                        <Settings className="size-4" />
+                        <span>Settings</span>
                     </div>
                 </nav>
                 <div className="mt-auto space-y-3 pt-8">
                     <div className="rounded-xl bg-[var(--wavvy-inverse)] p-3.5">
                         <p className="text-xs font-bold text-white">Try AI Interviews!</p>
-                        <p className="mt-1 text-[11px] leading-[1.4] text-[var(--wavvy-muted-soft)]">
+                        <p className="mt-2.5 text-[11px] leading-[1.4] text-[var(--wavvy-muted-soft)]">
                             Screen asynchronously with fully automated agents.
                         </p>
-                        <p className="mt-2 text-[11px] font-bold text-primary">Get Started</p>
+                        <p className="mt-2.5 text-[11px] font-bold text-primary">Get Started</p>
                     </div>
                     <div className="flex items-center gap-2.5 border-t border-[var(--wavvy-hairline)] pt-3">
                         <div className="size-8 rounded-full bg-[var(--wavvy-brand-tint)]" />
@@ -49,13 +149,32 @@ function ShellBackdrop() {
                 </div>
             </aside>
             <div className="flex-1 p-8">
-                <div className="h-9 w-40 rounded bg-[var(--wavvy-hairline)]/60" />
+                <div className="flex items-start justify-between">
+                    <div>
+                        <p className="text-[26px] font-extrabold leading-[35px] text-[var(--wavvy-ink)]">
+                            Dashboard
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">Welcome back, Sarah</p>
+                    </div>
+                    <div className="flex h-[34px] w-[211px] items-center justify-center rounded-full border border-[var(--wavvy-hairline)] bg-white text-[13px] font-medium text-[var(--wavvy-ink)]">
+                        Jul 14, 2026 – Jul 19, 2026
+                    </div>
+                </div>
                 <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-                    {[1, 2, 3].map((n) => (
+                    {[
+                        ['Active Jobs', '14'],
+                        ['Awaiting Review', '348'],
+                        ['Completed Interviews', '86'],
+                    ].map(([label, value]) => (
                         <div
-                            key={n}
-                            className="h-[109px] rounded-2xl border border-[var(--wavvy-hairline)] bg-white"
-                        />
+                            key={label}
+                            className="h-[109px] rounded-2xl border border-[var(--wavvy-hairline)] bg-white p-5"
+                        >
+                            <p className="text-[11px] font-semibold uppercase text-muted-foreground">{label}</p>
+                            <p className="mt-4 text-[28px] font-extrabold leading-[38px] text-[var(--wavvy-ink)]">
+                                {value}
+                            </p>
+                        </div>
                     ))}
                 </div>
             </div>
@@ -89,7 +208,7 @@ export function OnboardingWelcome() {
                     <Button
                         type="button"
                         className="mt-6 h-[43px] w-full rounded-[99px] bg-primary text-sm font-bold text-black"
-                        onClick={() => navigate(RouteURL.onboardingComplete)}
+                        onClick={() => navigate(RouteURL.onboardingCompanyProfile)}
                     >
                         Get Started →
                     </Button>
@@ -115,8 +234,7 @@ const NEXT_ACTIONS = [
         description: 'Set up isolated interview environments for clients',
         icon: Users,
         tint: false,
-        // EVALUATE client-switcher — skip as gate; go dashboard
-        to: RouteURL.dashboard,
+        to: RouteURL.clientNew,
     },
     {
         title: 'Watch a Quick Tour',
