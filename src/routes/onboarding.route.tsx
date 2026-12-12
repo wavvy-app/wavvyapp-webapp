@@ -4,11 +4,18 @@ import {
     OnboardingComplete,
     OnboardingWelcome,
 } from '@/app/onboarding/OnboardingModals';
+import CompanyProfile from '@/app/onboarding/CompanyProfile';
+import ConnectAts from '@/app/onboarding/ConnectAts';
+import InviteTeam from '@/app/onboarding/InviteTeam';
 import { Navigate } from 'react-router-dom';
 
 /**
- * MLP onboarding: welcome → complete (skip CONFLICT ATS + open EVALUATE company/team).
- * Legacy Troott-style steps redirect into the Figma MLP path.
+ * Full 5-step Figma onboarding flow:
+ * 1. Welcome (18:5179)
+ * 2. Company Profile (18:5246)
+ * 3. Connect ATS (18:5354)
+ * 4. Invite Team (18:5487)
+ * 5. Complete (18:5601)
  */
 const onboardingRoutes: Array<IRoute> = [
     {
@@ -20,6 +27,21 @@ const onboardingRoutes: Array<IRoute> = [
         name: 'onboarding-welcome',
         path: RouteURL.onboardingWelcome,
         element: <OnboardingWelcome />,
+    },
+    {
+        name: 'onboarding-company-profile',
+        path: RouteURL.onboardingCompanyProfile,
+        element: <CompanyProfile />,
+    },
+    {
+        name: 'onboarding-connect-ats',
+        path: RouteURL.onboardingConnectAts,
+        element: <ConnectAts />,
+    },
+    {
+        name: 'onboarding-invite-team',
+        path: RouteURL.onboardingInviteTeam,
+        element: <InviteTeam />,
     },
     {
         name: 'onboarding-complete',
