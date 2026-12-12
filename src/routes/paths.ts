@@ -25,9 +25,16 @@ export const RouteURL = {
     oauthGithub: '/oauth/github',
     oauthCallback: '/oauth/callback',
 
-    // Onboarding (MLP: welcome + complete; skip CONFLICT ATS / open EVALUATE company+team)
+    // Plans & Subscription
+    plans: '/plans',
+    payment: '/payment',
+
+    // Onboarding (Full 5-step flow)
     onboarding: '/onboarding',
     onboardingWelcome: '/onboarding/welcome',
+    onboardingCompanyProfile: '/onboarding/company-profile',
+    onboardingConnectAts: '/onboarding/connect-ats',
+    onboardingInviteTeam: '/onboarding/invite-team',
     onboardingComplete: '/onboarding/complete',
     onboardingBasicInfo: '/onboarding/basic-info',
     onboardingUserInfo: '/onboarding/user-info',
@@ -53,12 +60,15 @@ export const RouteURL = {
     recruitmentQuestions: (id: string) => `/recruitments/${id}/questions`,
     recruitmentAnalytics: (id: string) => `/recruitments/${id}/analytics`,
     recruitmentSettings: (id: string) => `/recruitments/${id}/settings`,
+    clientNew: '/clients/new',
     settings: '/settings',
 
     // Candidate interview (invitation-scoped; not DashboardLayout)
     interviewInvite: (token: string) => `/i/${token}`,
     interviewWelcome: (token: string) => `/i/${token}/welcome`,
+    interviewRegistration: (token: string) => `/i/${token}/registration`,
     interviewSetup: (token: string) => `/i/${token}/setup`,
+    interviewPractice: (token: string) => `/i/${token}/practice`,
     interviewRecording: (token: string) => `/i/${token}/interview`,
     interviewProcessing: (token: string) => `/i/${token}/processing`,
     interviewComplete: (token: string) => `/i/${token}/complete`,
