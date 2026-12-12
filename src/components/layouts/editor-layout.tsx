@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Toaster } from '@/components/ui/Sonner';
 import { cn } from '@/lib/cn';
-import EditorHeader from '../base/editor/header';
+import EditorHeader from '../base/common/header';
 
 interface IEditorLayout {
     component: ReactElement;
