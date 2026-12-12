@@ -2,7 +2,9 @@ import type { IRoute } from '@/utils/interfaces.util';
 import CandidateLayout from '@/components/layouts/candidate-layout';
 import InterviewInvitation from '@/app/interview/Invitation';
 import InterviewWelcome from '@/app/interview/Welcome';
+import InterviewRegistration from '@/app/interview/Registration';
 import InterviewSetup from '@/app/interview/Setup';
+import InterviewPractice from '@/app/interview/Practice';
 import InterviewRecording from '@/app/interview/Recording';
 import InterviewProcessing from '@/app/interview/Processing';
 import InterviewComplete from '@/app/interview/Complete';
@@ -26,9 +28,19 @@ const interviewRoutes: Array<IRoute> = [
                 element: <InterviewWelcome />,
             },
             {
+                name: 'interview-registration',
+                path: 'registration',
+                element: <InterviewRegistration />,
+            },
+            {
                 name: 'interview-setup',
                 path: 'setup',
                 element: <InterviewSetup />,
+            },
+            {
+                name: 'interview-practice',
+                path: 'practice',
+                element: <InterviewPractice />,
             },
             {
                 name: 'interview-recording',
