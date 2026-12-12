@@ -6,12 +6,15 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { cn } from '@/lib/cn';
 import useContextType from '@/context/useContextType';
+import useAuth from '@/hooks/app/useAuth';
+import { DeleteAccountModal } from '@/app/accounts/DeleteAccountModal';
 
 type SettingsTab = 'profile' | 'security' | 'notifications' | 'billing';
 
 /** Figma `hifi-account-settings` 18:5698 — Billing group CONFLICT as MLP (shown read-only). */
 export default function AccountSettings() {
     const { userContext } = useContextType();
+    const { logout } = useAuth({ enableSessionEffect: false });
     const queryClient = useQueryClient();
     const user = userContext?.user;
     const [tab, setTab] = useState<SettingsTab>('profile');
@@ -20,6 +23,7 @@ export default function AccountSettings() {
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+    const [deleteOpen, setDeleteOpen] = useState(false);
 
     const { data: profile } = useQuery({
         queryKey: ['account-profile'],
@@ -256,7 +260,7 @@ export default function AccountSettings() {
                             <Button
                                 variant="outline"
                                 className="rounded-[99px] font-bold text-red-700"
-                                onClick={() => toast.message('Account deletion requires confirmation')}
+                                onClick={() => setDeleteOpen(true)}
                             >
                                 Delete Account
                             </Button>
@@ -264,6 +268,12 @@ export default function AccountSettings() {
                     ) : null}
                 </div>
             </div>
+
+            <DeleteAccountModal
+                open={deleteOpen}
+                onOpenChange={setDeleteOpen}
+                onDeleted={() => void logout()}
+            />
         </div>
     );
 }
