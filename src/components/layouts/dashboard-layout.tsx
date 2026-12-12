@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
+import { Bell } from 'lucide-react';
 import storage from '@/services/storage';
 import { SidebarProvider } from '@/components/ui/Sidebar';
 import AppSidebar from '../base/navigation/side-nav';
+import NotificationsPanel from '@/components/navigation/notifications-panel';
 import { Toaster } from '@/components/ui/Sonner';
 import { cn } from '@/lib/cn';
 import useContextType from '@/context/useContextType';
@@ -28,6 +30,7 @@ const DashboardLayout = () => {
         const stored = storage.fetch('sidebar-collapsed');
         return stored ? stored !== 'true' : true;
     });
+    const [notificationsOpen, setNotificationsOpen] = useState(false);
 
     useEffect(() => {
         if (!enforceAuth) return;
@@ -102,7 +105,21 @@ const DashboardLayout = () => {
             <SidebarProvider defaultOpen={defaultOpen}>
                 <div className="flex h-screen w-full min-h-0 bg-[var(--wavvy-page)] font-[Manrope]">
                     <AppSidebar />
-                    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                    <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+                        <div className="absolute right-8 top-6 z-30">
+                            <button
+                                type="button"
+                                aria-label="Open notifications"
+                                onClick={() => setNotificationsOpen((open) => !open)}
+                                className="flex size-9 items-center justify-center rounded-full border border-[var(--wavvy-hairline)] bg-white text-ink transition-colors hover:bg-[var(--wavvy-page)]"
+                            >
+                                <Bell className="size-4" aria-hidden="true" />
+                            </button>
+                        </div>
+                        <NotificationsPanel
+                            isOpen={notificationsOpen}
+                            onClose={() => setNotificationsOpen(false)}
+                        />
                         <main
                             id="dashboard-body"
                             className={cn('dashboard-body flex min-h-0 flex-1 flex-col overflow-auto')}
