@@ -1,12 +1,16 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { ArrowLeft, Check, TriangleAlert } from 'lucide-react';
 import { WavvyAPI } from '@/api/base/config';
-import { CandidateChrome } from '@/components/candidate/CandidateChrome';
+import {
+    CandidateChrome,
+    InfoBanner,
+    ProgressDots,
+} from '@/components/candidate/CandidateChrome';
 import { Button } from '@/components/ui/Button';
 import {
     companyFromRedeem,
-    roleFromRedeem,
     useInviteRedeem,
 } from '@/hooks/app/useInviteRedeem';
 import { RouteURL } from '@/routes/paths';
@@ -42,14 +46,13 @@ const BEATS = [
 
 /**
  * Figma `hifi-interview-welcome` 18:66 + `mobile-interview-welcome` 18:989.
- * Registration (P094) and Practice (P096) stay EVALUATE — Continue routes to setup.
+ * Step 1 of 4 → Continue routes to Registration (18:159).
  */
 export default function InterviewWelcome() {
     const { token = '' } = useParams();
     const navigate = useNavigate();
     const { data } = useInviteRedeem(token);
     const company = companyFromRedeem(data);
-    const role = roleFromRedeem(data);
 
     const accept = useMutation({
         mutationFn: async () => {
@@ -61,81 +64,115 @@ export default function InterviewWelcome() {
             });
             if (res.error) throw new Error(res.message || 'Could not accept disclosures');
         },
-        onSuccess: () => navigate(RouteURL.interviewSetup(token)),
+        onSuccess: () => navigate(RouteURL.interviewRegistration(token)),
         onError: (e: Error) => toast.error(e.message),
     });
 
     return (
-        <CandidateChrome companyName={company} stepLabel="Step 1 of 4: Welcome & Overview">
-            <div className="rounded-2xl border border-[var(--wavvy-hairline)] bg-white p-5 sm:p-8">
-                <h1 className="text-[16px] font-extrabold text-ink sm:text-[24px]">
-                    <span className="sm:hidden">Asynchronous Interview</span>
-                    <span className="hidden sm:inline">How this Asynchronous Interview Works</span>
-                </h1>
+        <CandidateChrome
+            companyName={company}
+            stepLabel="Step 1 of 4: Welcome & Overview"
+            stepShort="Step 1 of 4"
+        >
+            <div className="mx-auto w-full max-w-[920px] rounded-3xl border border-[#e5e5df] bg-white p-5 sm:p-10">
+                <div className="flex items-start justify-between gap-4">
+                    <h1 className="text-[18px] font-extrabold leading-tight text-[#1a1a1a] sm:text-2xl sm:leading-[32.8px]">
+                        <span className="sm:hidden">Asynchronous Interview</span>
+                        <span className="hidden sm:inline">
+                            How this Asynchronous Interview Works
+                        </span>
+                    </h1>
+                    <ProgressDots activeIndex={1} className="mt-2 shrink-0" />
+                </div>
 
-                <ol className="mt-5 space-y-3">
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {BEATS.map((b) => (
-                        <li key={b.n} className="flex gap-3">
-                            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--wavvy-brand-tint)] text-[12px] font-bold text-[var(--wavvy-brand-deep)] sm:text-[13px]">
+                        <div
+                            key={b.n}
+                            className="rounded-2xl border border-[#e5e5df] bg-[#fafaf9] p-4 lg:p-5"
+                        >
+                            <span className="flex size-7 items-center justify-center rounded-full bg-[#8fae6f] text-[13px] font-bold text-[#1a1a1a]">
                                 {b.n}
                             </span>
-                            <div>
-                                <p className="text-[13px] font-bold text-ink sm:text-sm">
-                                    <span className="sm:hidden">
-                                        {'mobileTitle' in b && b.mobileTitle
-                                            ? b.mobileTitle
-                                            : b.title}
-                                    </span>
-                                    <span className="hidden sm:inline">{b.title}</span>
-                                </p>
-                                <p className="text-[11px] text-muted-foreground sm:hidden">
-                                    {b.mobile}
-                                </p>
-                                <p className="hidden text-xs text-muted-foreground sm:block">
-                                    {b.body}
-                                </p>
-                            </div>
-                        </li>
+                            <p className="mt-3 text-[14px] font-bold leading-[19.1px] text-[#1a1a1a]">
+                                <span className="sm:hidden">
+                                    {'mobileTitle' in b && b.mobileTitle
+                                        ? b.mobileTitle
+                                        : b.title}
+                                </span>
+                                <span className="hidden sm:inline">{b.title}</span>
+                            </p>
+                            <p className="mt-1 text-[11px] font-normal leading-snug text-[#71717a] sm:text-[13px] sm:leading-[18.2px]">
+                                <span className="sm:hidden">{b.mobile}</span>
+                                <span className="hidden sm:inline">{b.body}</span>
+                            </p>
+                        </div>
                     ))}
-                </ol>
+                </div>
 
-                <div className="mt-6 hidden space-y-4 sm:block">
-                    <div>
-                        <h2 className="text-[15px] font-bold text-ink">What to Expect</h2>
-                        <ul className="mt-2 space-y-1 text-[13px] text-muted-foreground">
-                            <li>• Structured questions for {role}.</li>
-                            <li>• Think-time and answer windows per question.</li>
+                <div className="mt-6 hidden grid-cols-2 gap-5 sm:grid">
+                    <div className="rounded-2xl border border-[#e5e5df] bg-[#fafaf9] p-6">
+                        <div className="flex items-center gap-2">
+                            <Check className="size-4 text-[#4b6a4a]" aria-hidden />
+                            <h2 className="text-[15px] font-bold leading-[20.5px] text-[#1a1a1a]">
+                                What to Expect
+                            </h2>
+                        </div>
+                        <ul className="mt-4 space-y-3 text-[13px] font-normal leading-[18.2px] text-[#71717a]">
+                            <li>• 5 core questions targeting infrastructure &amp; systems engineering.</li>
+                            <li>• You&apos;ll have up to 2 minutes of think-time and 3 minutes to answer each.</li>
                             <li>• Progress is saved. Take breaks if needed before finalizing.</li>
                         </ul>
                     </div>
-                    <div>
-                        <h2 className="text-[15px] font-bold text-ink">Before You Start</h2>
-                        <ul className="mt-2 space-y-1 text-[13px] text-muted-foreground">
+                    <div className="rounded-2xl border border-[#e5e5df] bg-[#fafaf9] p-6">
+                        <div className="flex items-center gap-2">
+                            <TriangleAlert className="size-4 text-[#b45309]" aria-hidden />
+                            <h2 className="text-[15px] font-bold leading-[20.5px] text-[#1a1a1a]">
+                                Before You Start
+                            </h2>
+                        </div>
+                        <ul className="mt-4 space-y-3 text-[13px] font-normal leading-[18.2px] text-[#71717a]">
                             <li>• Find a quiet, well-lit space with no background distractions.</li>
-                            <li>• Use a modern browser with camera/mic permissions enabled.</li>
+                            <li>• Use a modern browser (Chrome, Safari, Firefox) with permissions enabled.</li>
                             <li>• A stable internet connection is required for saving videos.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="mt-6 rounded-xl bg-[var(--wavvy-page)] p-4">
-                    <p className="text-[13px] font-bold text-ink sm:text-sm">Tips for Success:</p>
-                    <p className="mt-1 text-[11px] text-muted-foreground sm:text-[13px]">
-                        Treat this exactly like an in-person tech panel. Speak clearly, look directly
-                        into your camera, and structure your responses.
+                <div className="mt-6 rounded-2xl border border-[#e5e5df] bg-[#fafaf9] p-4 sm:border-0 sm:bg-transparent sm:p-0">
+                    <p className="text-[14px] font-bold leading-[19.1px] text-[#1a1a1a]">
+                        Tips for Success:
+                    </p>
+                    <p className="mt-2 text-[13px] font-normal leading-[18.2px] text-[#71717a] sm:text-sm sm:leading-[19.1px]">
+                        <span className="sm:hidden">
+                            Treat this like an in-person panel. Look directly at your camera,
+                            speak clearly, and structure your thinking systematically.
+                        </span>
+                        <span className="hidden sm:inline">
+                            Treat this exactly like an in-person tech panel. Speak clearly, look
+                            directly into your camera, and structure your responses systematically.
+                            Use the whiteboard or coding paper if needed—we prioritize clear
+                            structural thinking over memorization.
+                        </span>
                     </p>
                 </div>
 
-                <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-                    <Button
-                        variant="outline"
-                        className="h-11 rounded-[99px] font-semibold"
+                <InfoBanner className="mt-6 hidden sm:flex">
+                    All submitted recordings are reviewed by our engineering managers and human
+                    talent team. No automated AI rejection models are used.
+                </InfoBanner>
+
+                <div className="mt-6 flex items-center justify-between gap-3">
+                    <button
+                        type="button"
+                        className="inline-flex items-center gap-2 text-[14px] font-semibold leading-[19.1px] text-[#71717a] hover:text-[#1a1a1a]"
                         onClick={() => navigate(RouteURL.interviewInvite(token))}
                     >
+                        <ArrowLeft className="size-3.5" aria-hidden />
                         Go Back
-                    </Button>
+                    </button>
                     <Button
-                        className="h-11 rounded-[99px] font-bold text-[var(--wavvy-ink)]"
+                        className="h-[43px] rounded-[99px] px-6 text-sm font-bold text-[#1a1a1a] sm:h-[47px] sm:px-6"
                         loading={accept.isPending}
                         onClick={() => accept.mutate()}
                     >
