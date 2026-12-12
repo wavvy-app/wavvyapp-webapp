@@ -47,9 +47,11 @@ export default function RecruitmentsList() {
     const items = useMemo(() => {
         let rows = data?.items ?? [];
         if (filter === 'paused') {
-            rows = rows.filter((r) => r.status === 'paused');
+            rows = rows.filter((r) => (r.status as string) === 'paused');
         } else if (filter === 'closed') {
-            rows = rows.filter((r) => r.status === 'closed' || r.status === 'archived');
+            rows = rows.filter(
+                (r) => (r.status as string) === 'closed' || (r.status as string) === 'archived',
+            );
         }
         if (!search.trim()) return rows;
         const q = search.toLowerCase();
