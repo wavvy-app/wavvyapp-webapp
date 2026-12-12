@@ -1,7 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     Briefcase,
-    ChevronDown,
     ChevronRight,
     LayoutGrid,
     LogOut,
@@ -25,6 +24,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu';
+import ClientSwitcher from '@/components/navigation/client-switcher';
 import { RouteURL } from '@/routes/paths';
 import useContextType from '@/context/useContextType';
 import useAuth from '@/hooks/app/useAuth';
@@ -88,19 +88,7 @@ export default function AppSidebar() {
                     )}
                 </Link>
 
-                {!collapsed && (
-                    <button
-                        type="button"
-                        className="flex h-[34px] w-full items-center justify-between rounded-[10px] border border-[var(--wavvy-hairline)] bg-[var(--wavvy-page)] px-3"
-                        aria-label="Workspace switcher"
-                    >
-                        <span className="flex items-center gap-2">
-                            <span className="size-[18px] rounded bg-[var(--wavvy-brand-deep)]" />
-                            <span className="text-[13px] font-bold text-ink">Workspace</span>
-                        </span>
-                        <ChevronDown className="size-3 text-muted-foreground" />
-                    </button>
-                )}
+                {!collapsed && <ClientSwitcher />}
 
                 <Button
                     variant="primary"
