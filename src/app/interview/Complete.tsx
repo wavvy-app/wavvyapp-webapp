@@ -1,5 +1,8 @@
 import { useNavigate, useParams } from 'react-router-dom';
-import { CandidateChrome } from '@/components/candidate/CandidateChrome';
+import {
+    CandidateChrome,
+    InfoBanner,
+} from '@/components/candidate/CandidateChrome';
 import { Button } from '@/components/ui/Button';
 import {
     companyFromRedeem,
@@ -17,72 +20,130 @@ export default function InterviewComplete() {
     const role = roleFromRedeem(data);
 
     return (
-        <CandidateChrome companyName={company} roleTitle={role}>
-            <div className="rounded-2xl border border-[var(--wavvy-hairline)] bg-white p-5 sm:p-8">
-                <span className="mb-2 inline-flex rounded-[99px] bg-[var(--wavvy-brand-tint)] px-2.5 py-1 text-[11px] font-bold text-[var(--wavvy-brand-deep)] sm:hidden">
-                    COMPLETE
-                </span>
-                <h1 className="text-[18px] font-extrabold text-ink sm:text-[32px]">
-                    Interview Complete!
-                </h1>
-                <p className="mt-2 text-[12px] text-muted-foreground sm:text-[15px]">
-                    Thanks for taking the time to complete your interview for {role} at {company}.
-                </p>
+        <CandidateChrome
+            companyName={company}
+            roleTitle={role}
+            mobilePill="Complete"
+        >
+            <div className="mx-auto w-full max-w-[680px] rounded-3xl border border-[#e5e5df] bg-white p-5 sm:p-10">
+                <div className="flex flex-col items-center text-center">
+                    <span className="flex size-20 items-center justify-center rounded-full bg-[#dce8d0]">
+                        <svg
+                            className="size-9 text-[#4b6a4a]"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            aria-hidden
+                        >
+                            <path
+                                d="M5 13l4 4L19 7"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                    </span>
+                    <h1 className="mt-5 text-[22px] font-extrabold leading-tight text-[#1a1a1a] sm:text-[32px] sm:leading-[38px]">
+                        Interview Complete!
+                    </h1>
+                    <p className="mt-3 max-w-xl text-[13px] font-normal leading-[18.2px] text-[#71717a] sm:text-sm sm:leading-[19.1px]">
+                        <span className="sm:hidden">
+                            Thank you for completing your interview. Your submissions are locked
+                            and ready for human evaluation.
+                        </span>
+                        <span className="hidden sm:inline">
+                            Thanks for taking the time to complete your interview for {role} at{' '}
+                            {company}.
+                        </span>
+                    </p>
+                </div>
 
-                <h2 className="mt-6 text-[13px] font-extrabold text-ink sm:text-base">
-                    What happens next:
-                </h2>
-                <ol className="mt-3 space-y-4">
-                    <li className="flex gap-3">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--wavvy-brand-tint)] text-[10px] font-bold text-[var(--wavvy-brand-deep)] sm:text-xs">
-                            1
-                        </span>
-                        <div>
-                            <p className="text-[12px] font-extrabold text-ink sm:text-sm">
-                                Our team reviews your interview
-                            </p>
-                            <p className="text-[11px] text-muted-foreground sm:text-[13px]">
-                                A hiring manager reviews your video responses and profile. This
-                                usually takes up to 48 business hours.
-                            </p>
-                        </div>
-                    </li>
-                    <li className="flex gap-3">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--wavvy-brand-tint)] text-[10px] font-bold text-[var(--wavvy-brand-deep)] sm:text-xs">
-                            2
-                        </span>
-                        <div>
-                            <p className="text-[12px] font-extrabold text-ink sm:text-sm">
-                                AI assists with highlights
-                            </p>
-                            <p className="text-[11px] text-muted-foreground sm:text-[13px]">
-                                Wavvy helps surface key moments so recruiters can review your
-                                interview with clarity and fairness.
-                            </p>
-                        </div>
-                    </li>
-                    <li className="flex gap-3">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--wavvy-brand-tint)] text-[10px] font-bold text-[var(--wavvy-brand-deep)] sm:text-xs">
-                            3
-                        </span>
-                        <div>
-                            <p className="text-[12px] font-extrabold text-ink sm:text-sm">
-                                Recruiter will contact you
-                            </p>
-                            <p className="text-[11px] text-muted-foreground sm:text-[13px]">
-                                You will receive an email with personalized feedback and next steps.
-                            </p>
-                        </div>
-                    </li>
-                </ol>
+                <div className="mt-6 border-t border-[#e5e5df] pt-6">
+                    <div className="sm:rounded-2xl sm:border sm:border-[#e5e5df] sm:bg-[#fafaf9] sm:p-4">
+                        <p className="text-[15px] font-bold leading-[20.5px] text-[#1a1a1a]">
+                            What happens next:
+                        </p>
+                        <ol className="mt-4 space-y-3">
+                            <li className="sm:rounded-xl sm:border sm:border-[#e5e5df] sm:bg-[#fafaf9] sm:p-4">
+                                <div className="flex gap-3">
+                                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#dce8d0] text-[12px] font-bold text-[#4b6a4a]">
+                                        1
+                                    </span>
+                                    <div>
+                                        <p className="text-[14px] font-bold leading-[19.1px] text-[#1a1a1a]">
+                                            <span className="sm:hidden">Hiring manager review</span>
+                                            <span className="hidden sm:inline">
+                                                Our team reviews your interview
+                                            </span>
+                                        </p>
+                                        <p className="mt-1 text-[13px] font-normal leading-[18.2px] text-[#71717a]">
+                                            <span className="sm:hidden">
+                                                A lead engineer will evaluate your video response
+                                                within 48 business hours.
+                                            </span>
+                                            <span className="hidden sm:inline">
+                                                A hiring manager reviews your video responses and
+                                                profile. This usually takes up to 48 business
+                                                hours.
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li className="sm:rounded-xl sm:border sm:border-[#e5e5df] sm:bg-[#fafaf9] sm:p-4">
+                                <div className="flex gap-3">
+                                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#dce8d0] text-[12px] font-bold text-[#4b6a4a]">
+                                        2
+                                    </span>
+                                    <div>
+                                        <p className="text-[14px] font-bold leading-[19.1px] text-[#1a1a1a]">
+                                            <span className="sm:hidden">
+                                                Recruiter will contact you
+                                            </span>
+                                            <span className="hidden sm:inline">
+                                                AI assists with highlights
+                                            </span>
+                                        </p>
+                                        <p className="mt-1 text-[13px] font-normal leading-[18.2px] text-[#71717a]">
+                                            <span className="sm:hidden">
+                                                Sarah Jenkins will reach out via email to discuss
+                                                the next in-person coding interview.
+                                            </span>
+                                            <span className="hidden sm:inline">
+                                                Wavvy helps surface key moments so recruiters can
+                                                review your interview with clarity and fairness.
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li className="hidden sm:rounded-xl sm:border sm:border-[#e5e5df] sm:bg-[#fafaf9] sm:p-4 sm:block">
+                                <div className="flex gap-3">
+                                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#dce8d0] text-[12px] font-bold text-[#4b6a4a]">
+                                        3
+                                    </span>
+                                    <div>
+                                        <p className="text-[14px] font-bold leading-[19.1px] text-[#1a1a1a]">
+                                            Sarah Jenkins will contact you
+                                        </p>
+                                        <p className="mt-1 text-[13px] font-normal leading-[18.2px] text-[#71717a]">
+                                            Sarah will email you with personalized feedback and next
+                                            steps.
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
 
-                <p className="mt-5 text-[11px] font-semibold text-muted-foreground sm:text-[13px]">
+                <InfoBanner className="mt-6 hidden sm:flex">
                     AI highlights support the review, but every submission gets careful human
                     evaluation before a decision is made.
-                </p>
+                </InfoBanner>
 
                 <Button
-                    className="mt-6 h-11 w-full rounded-[99px] font-extrabold text-[var(--wavvy-ink)] sm:w-auto sm:px-10"
+                    className="mt-8 h-[43px] w-full rounded-[99px] text-sm font-extrabold text-[#1a1a1a] sm:h-[47px]"
                     onClick={() => navigate(RouteURL.interviewInvite(token))}
                 >
                     Done
