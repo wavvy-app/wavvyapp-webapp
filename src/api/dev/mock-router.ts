@@ -483,10 +483,7 @@ function routeExact(method: string, pathname: string, payload: unknown): IAPIRes
     }
 
     if (pathname === ApiPath.interviewUpload && method === 'POST') {
-        return ok({
-            uploadUrl: 'https://is-dev.invalid/upload',
-            key: 'dev/recording.webm',
-        });
+        return ok({ key: 'dev/recording.webm' });
     }
 
     if (pathname === ApiPath.interviewUploadComplete && method === 'POST') {
